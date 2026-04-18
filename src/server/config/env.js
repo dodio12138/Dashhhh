@@ -10,6 +10,8 @@ module.exports = {
   PORT: Number(process.env.PORT || 3000),
   CACHE_TTL_SECONDS: Number(process.env.CACHE_TTL_SECONDS || 300),
   GITHUB_TOKEN: process.env.GITHUB_TOKEN,
+  BILIBILI_DEFAULT_MID: process.env.BILIBILI_DEFAULT_MID || '12027943',
+  HOST_PROC_STAT_PATH: process.env.HOST_PROC_STAT_PATH || '/host/proc/stat',
   DOCKER_DISCOVERY_ENABLED: String(process.env.DOCKER_DISCOVERY_ENABLED || 'true').toLowerCase() === 'true',
   DOCKER_SOCKET_PATH: process.env.DOCKER_SOCKET_PATH || '/var/run/docker.sock',
   DOCKER_DISCOVERY_TIMEOUT_MS: Number(process.env.DOCKER_DISCOVERY_TIMEOUT_MS || 2000),

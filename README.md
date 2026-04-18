@@ -1,21 +1,23 @@
-# DASHHHH GitHub Language Dashboard
+# DASHHHH 首页面板
 
-用于家庭 NAS Docker 部署的 Dashhhh 模块化面板，目前包含 homepage 骨架与 GitHub 仓库语言构成模块页。
+用于家庭 NAS Docker 部署的 Dashhhh 模块化首页面板，集成了系统状态、个人统计、GitHub 语言分布和 Docker 服务发现。
 
 ## 功能
-- Dashhhh homepage 骨架页
-- 独立 GitHub Language Dashboard 模块页
+### 首页（Homepage）
+- **系统状态** - CPU 使用率、内存占用、运行时间等实时数据
+- **Docker 服务发现** - 自动检测并显示运行中的 Docker 容器
+- **Bilibili 粉丝统计** - 集成显示 Bilibili 用户粉丝数
+- **GitHub 代码统计** - 显示 GitHub 用户总代码量和代码语言数
+- **语言分布图表** - 小型环形图展示代码语言分布（前8种）
+- **模块导航** - 快速链接到 GitHub Language Dashboard 模块
+
+### 独立 GitHub 语言面板
 - 单仓库 / 多仓库聚合模式切换
 - 固定缓存 TTL（默认 300 秒 = 5 分钟）
 - 图表组合切换：`donut+bar` / `donut+detail` / `donut+bar+detail`
-- 新增每仓库语言构成图（堆叠占比图）
-- 默认展示四块内容：环形图 + 条形图 + 明细 + 每仓库语言构成图
-- 每个图均可独立开关显示，且配置持久化到后端 JSON
+- 每仓库语言构成图（堆叠占比图）
 - `Other` 合并阈值开关（默认开启，默认阈值 <1%）
-- 默认配置使用用户名聚合：`dodio12138`
-- 仓库列表模式默认仓库可为空（仅在切换到仓库模式并请求时校验）
-- 支持通过 JSON 配置导入并保存，重启后自动恢复
-- 后端 API + 前端可视化一体
+- 支持 JSON 配置导入和保存
 
 ## 当前架构
 - `server.js`
@@ -24,27 +26,29 @@
   - 环境变量、默认配置
 - `src/server/services/`
   - 配置存储、GitHub 请求、缓存、语言聚合
+  - **Bilibili 服务** - 获取 Bilibili 用户粉丝数
 - `src/server/routes/`
-  - `config` 与 `github` API 路由
+  - `config`、`github` 和 **`bilibili`** API 路由
 - `src/server/app.js`
   - Express app factory，后续可继续挂更多页面或模块 API
 - `public/index.html`
   - Dashhhh homepage 骨架页入口
+  - 集成了 Bilibili 粉丝、GitHub 代码统计、语言分布图表
 - `public/pages/dashboard/index.html`
   - GitHub Language Dashboard 模块页入口
-- `public/app.js`
-  - dashboard 页面引导入口，当前只负责启动 GitHub Language Dashboard 模块
 - `public/js/dashboard/`
-  - 当前 GitHub language dashboard 的前端页面模块
+  - GitHub language dashboard 的前端页面模块
   - 已拆出常量、DOM 访问层、页面初始化入口
 - `public/js/homepage/`
   - homepage 页面模块入口
+  - 包含 Bilibili 和 GitHub 数据加载、图表渲染
 - `public/styles/common.css`
   - 所有页面共享的公共样式层
 - `public/styles/dashboard.css`
   - GitHub language dashboard 专属样式
 - `public/styles/homepage.css`
   - Dashhhh homepage 专属样式
+  - 包含 Bilibili 卡片、GitHub 卡片、语言分布图表样式
 
 这样做的目的：
 - 当前 GitHub 语言看板作为 Dashhhh 的一个独立模块存在
@@ -67,84 +71,24 @@
    - `npm start`
   - 或先运行 `npm run check`
 4. 打开
-  - http://localhost:3000
-  - GitHub 语言模块页: http://localhost:3000/modules/github-language
+  - http://localhost:3000 - Dashhhh 首页（集成 Bilibili、GitHub、语言分布）
+  - http://localhost:3000/modules/github-language - GitHub 语言面板
 
 ## API
 ### 健康检查
 - `GET /api/health`
 
-### 语言构成
+### GitHub 语言构成
 - 单仓库
-  - `GET /api/github/languages?repo=owner/name&mode=single&other=true&otherThreshold=1`
+  - `GET /api/github/languages?repo=owner/name&mode=single`
 - 多仓库聚合
-  - `GET /api/github/languages?repos=owner/a,owner/b&mode=aggregate&other=true&otherThreshold=1`
+  - `GET /api/github/languages?repos=owner/a,owner/b&mode=aggregate`
 - 用户名公开仓库聚合
-  - `GET /api/github/languages?username=torvalds&mode=aggregate&other=true&otherThreshold=1`
+  - `GET /api/github/languages?username=torvalds&mode=aggregate`
 
-### 用户配置
-- 获取当前配置
-  - `GET /api/config`
-- 保存配置（JSON）
-  - `POST /api/config`
-- 恢复默认配置
-  - `POST /api/config/reset`
-  - Body 示例：
-```json
-{
-  "source": "username",
-  "username": "dodio12138",
-  "repos": [],
-  "mode": "aggregate",
-  "view": "donut+bar+detail",
-  "chartVisibility": {
-    "donut": true,
-    "bar": true,
-    "detail": true,
-    "repoBreakdown": true
-  },
-  "otherEnabled": false,
-  "otherThreshold": 1
-}
-```
-
-响应结构示例：
-```json
-{
-  "repo": "owner/a,owner/b",
-  "mode": "aggregate",
-  "repos": ["owner/a", "owner/b"],
-  "other": { "enabled": true, "thresholdPercent": 1 },
-  "totalBytes": 123456,
-  "languages": [
-    { "name": "TypeScript", "bytes": 80000, "percent": 64.8 },
-    { "name": "JavaScript", "bytes": 30000, "percent": 24.3 },
-    { "name": "Other", "bytes": 13456, "percent": 10.9 }
-  ],
-  "repoBreakdown": [
-    {
-      "repo": "owner/a",
-      "totalBytes": 65000,
-      "languages": [
-        { "name": "TypeScript", "bytes": 50000, "percent": 76.92 },
-        { "name": "JavaScript", "bytes": 15000, "percent": 23.08 }
-      ]
-    }
-  ],
-  "fetchedAt": "2026-04-18T00:00:00.000Z"
-}
-```
-
-错误结构示例：
-```json
-{
-  "error": {
-    "code": "UPSTREAM_ERROR",
-    "message": "GitHub rate limit reached or access denied",
-    "timestamp": "2026-04-18T00:00:00.000Z"
-  }
-}
-```
+### Bilibili 用户信息
+- `GET /api/bilibili/user/:username`
+- 参数：`username` - Bilibili 用户名（例如：`兜丢兜大王`）
 
 ## Docker
 ### 直接构建运行

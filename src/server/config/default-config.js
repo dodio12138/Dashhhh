@@ -1,6 +1,7 @@
 const DEFAULT_USER_CONFIG = {
   source: 'username',
   username: 'dodio12138',
+  bilibiliUsername: '兜丢兜大王',
   repos: [],
   mode: 'aggregate',
   view: 'donut+bar+detail',

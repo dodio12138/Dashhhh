@@ -249,9 +249,13 @@
 
 .home-runtime-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   gap: 18px;
   margin-bottom: 24px;
+}
+
+.system-panel {
+  grid-column: 1 / 2;
 }
 
 .runtime-panel {
@@ -436,6 +440,11 @@
     grid-template-columns: 1fr;
   }
 
+  .system-panel,
+  .profile-stats {
+    grid-column: auto;
+  }
+
   .docker-services-grid {
     grid-template-columns: 1fr;
   }
@@ -453,4 +462,353 @@
   .info-panel {
     padding: 18px;
   }
+}
+
+/* Bilibili 设置按钮 */
+.bilibili-icon {
+  background: none;
+  border: 1px solid rgba(0, 176, 233, 0.3);
+  color: #00b0e9;
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.bilibili-icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.bilibili-icon:hover {
+  background: rgba(0, 176, 233, 0.1);
+  border-color: rgba(0, 176, 233, 0.6);
+  box-shadow: 0 0 12px rgba(0, 176, 233, 0.3);
+}
+
+/* GitHub Language 按钮 */
+.github-icon {
+  background: none !important;
+  border: 1px solid rgba(48, 164, 108, 0.3) !important;
+  color: #30a46c !important;
+  padding: 8px !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.github-icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.github-icon:hover {
+  background: rgba(48, 164, 108, 0.1) !important;
+  border-color: rgba(48, 164, 108, 0.6) !important;
+  box-shadow: 0 0 12px rgba(48, 164, 108, 0.3) !important;
+}
+
+/* 个人统计卡片 */
+.profile-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  grid-column: 2 / 3;
+}
+
+.stats-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.stat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.platform-link-card {
+  display: block;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.platform-link-card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.platform-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.platform-row .stat-value {
+  flex-shrink: 0;
+  margin-left: 8px;
+  margin-top: 2px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f6f9ff;
+  margin: 0;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f6f9ff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-small:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.stat-label {
+  color: rgba(246, 249, 255, 0.7);
+}
+
+.stat-value {
+  font-weight: 600;
+  color: #f6f9ff;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.bilibili-stat-value {
+  color: #00b0e9;
+}
+
+.github-stat-value {
+  color: #30a46c;
+}
+
+.user-info-mini {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.user-avatar-mini {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.user-info-text-mini {
+  flex: 1;
+  min-width: 140px;
+}
+
+.user-name-mini {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f6f9ff;
+  margin: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  color: rgba(246, 249, 255, 0.6);
+  font-size: 12px;
+}
+
+.loading::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #f6f9ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.error-message {
+  padding: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .stats-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 模态框样式 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  z-index: 10000;
+  background: rgba(20, 24, 42, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  animation: slide-up 0.3s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  margin: 0;
+  color: #f6f9ff;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  color: rgba(246, 249, 255, 0.6);
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btn-close:hover {
+  color: #f6f9ff;
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 13px;
+  color: rgba(246, 249, 255, 0.8);
+  font-weight: 500;
+}
+
+.field input {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #f6f9ff;
+  font-size: 13px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.field input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: rgba(246, 249, 255, 0.5);
+  margin: 0;
+  margin-top: -8px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-footer .btn {
+  flex: 1;
+}
 }

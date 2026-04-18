@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
     <title>DASHHHH</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +22,12 @@
         </div>
         <nav class="home-links">
           <a class="home-link" href="/">Home</a>
-          <a class="home-link" href="/modules/github-language">GitHub Language</a>
+          <a class="home-link github-icon" href="/modules/github-language" title="GitHub Language">
+            <img src="https://api.iconify.design/simple-icons:github.svg?color=%2330a46c" alt="GitHub Language" width="20" height="20" loading="lazy" decoding="async" />
+          </a>
+          <button id="bilibiliSettingsBtn" class="home-link bilibili-icon" title="Bilibili 设置" type="button">
+            <img src="https://api.iconify.design/simple-icons:bilibili.svg?color=%2300A1D6" alt="Bilibili" width="20" height="20" loading="lazy" decoding="async" />
+          </button>
           <a class="home-link" href="/api/health">Health</a>
         </nav>
       </header>
@@ -51,7 +57,7 @@
       </section>
 
       <section id="moduleSection" class="home-runtime-grid">
-        <article class="card info-panel runtime-panel">
+        <article class="card info-panel runtime-panel system-panel">
           <h2>系统状态</h2>
           <div id="systemStatusList" class="system-status-list">
             <div class="skeleton-line"></div>
@@ -60,19 +66,18 @@
           </div>
         </article>
 
-        <article class="card info-panel runtime-panel">
-          <h2>快捷入口</h2>
-          <div id="quickLinksList" class="quick-links-list">
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line"></div>
+        <article class="card info-panel runtime-panel profile-stats">
+          <div class="card-header">
+            <h2>个人统计</h2>
+            <button id="refreshStatsBtn" class="btn-small" type="button">刷新</button>
           </div>
-        </article>
-
-        <article class="card info-panel runtime-panel">
-          <h2>模块状态</h2>
-          <div id="moduleStatusList" class="module-status-list">
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line"></div>
+          <div class="stats-content">
+            <div id="bilibiliContent" class="stat-section">
+              <div class="loading">加载中...</div>
+            </div>
+            <div id="githubContent" class="stat-section">
+              <div class="loading">加载中...</div>
+            </div>
           </div>
         </article>
 
@@ -88,6 +93,28 @@
           </div>
         </article>
       </section>
+
+      <!-- Bilibili 设置模态框 -->
+      <div id="bilibiliSettingsModal" class="modal" style="display: none">
+        <div class="modal-backdrop" id="bilibiliModalBackdrop"></div>
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Bilibili 配置</h2>
+            <button id="closeBilibiliModal" class="btn-close" type="button">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="field">
+              <label for="bilibiliUsernameField">用户名</label>
+              <input id="bilibiliUsernameField" type="text" placeholder="例如: 兜丢兜大王" />
+            </div>
+            <p class="field-hint">在个人看板中查看粉丝数和用户信息</p>
+          </div>
+          <div class="modal-footer">
+            <button id="saveBilibiliSettings" class="btn" type="button">保存</button>
+            <button id="cancelBilibiliSettings" class="btn btn-ghost" type="button">取消</button>
+          </div>
+        </div>
+      </div>
     </main>
   </body>
 </html>

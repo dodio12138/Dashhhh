@@ -43,6 +43,7 @@ function sanitizeUserConfig(input = {}) {
   next.view = (view === 'donut+detail' || view === 'donut+bar+detail') ? view : 'donut+bar';
 
   next.username = String(input.username || next.username).trim() || DEFAULT_USER_CONFIG.username;
+  next.bilibiliUsername = String(input.bilibiliUsername || next.bilibiliUsername).trim() || DEFAULT_USER_CONFIG.bilibiliUsername;
   next.repos = sanitizeRepos(input.repos);
   next.chartVisibility = sanitizeChartVisibility(input.chartVisibility);
   next.otherEnabled = parseBoolean(input.otherEnabled, next.otherEnabled);
