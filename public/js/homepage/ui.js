@@ -31,6 +31,33 @@ function detectClientSystem() {
   return uaDataPlatform || navigator.platform || 'Unknown';
 }
 
+function getLanServiceUrl(service) {
+  const browserHost = window.location.hostname || 'localhost';
+  const publicPorts = Array.isArray(service?.publicPorts)
+    ? service.publicPorts.map((value) => Number(value)).filter((value) => Number.isFinite(value) && value > 0)
+    : [];
+
+  if (publicPorts.length > 0) {
+    const port = publicPorts[0];
+    const protocol = port === 443 ? 'https' : 'http';
+    return `${protocol}://${browserHost}:${port}`;
+  }
+
+  const primary = String(service?.primaryUrl || '').trim();
+  if (!primary) return null;
+
+  try {
+    const parsed = new URL(primary);
+    if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
+      parsed.hostname = browserHost;
+      return parsed.toString();
+    }
+    return parsed.toString();
+  } catch (_error) {
+    return null;
+  }
+}
+
 function renderDockerCards(summary) {
   const dockerGrid = document.getElementById('dockerServicesGrid');
   const discoveryMeta = document.getElementById('dockerDiscoveryMeta');
@@ -59,7 +86,9 @@ function renderDockerCards(summary) {
     return;
   }
 
-  dockerGrid.innerHTML = services.map((service) => `
+  dockerGrid.innerHTML = services.map((service) => {
+    const serviceUrl = getLanServiceUrl(service);
+    return `
     <article class="docker-service-card">
       <div class="docker-service-head">
         <strong>${escapeHtml(service.name || '-')}</strong>
@@ -68,9 +97,10 @@ function renderDockerCards(summary) {
       <div class="docker-service-row"><span>镜像</span><span>${escapeHtml(service.image || '-')}</span></div>
       <div class="docker-service-row"><span>端口</span><span>${escapeHtml(service.ports || '-')}</span></div>
       <div class="docker-service-row"><span>状态</span><span>${escapeHtml(service.status || '-')}</span></div>
-      ${service.primaryUrl ? `<a class="docker-link" href="${escapeHtml(service.primaryUrl)}" target="_blank" rel="noreferrer noopener">打开服务</a>` : '<span class="docker-link disabled">无可用端口</span>'}
+      ${serviceUrl ? `<a class="docker-link" href="${escapeHtml(serviceUrl)}" target="_blank" rel="noreferrer noopener">打开服务</a>` : '<span class="docker-link disabled">无可用端口</span>'}
     </article>
-  `).join('');
+  `;
+  }).join('');
 }
 
 export function renderHomeSummary(summary) {
