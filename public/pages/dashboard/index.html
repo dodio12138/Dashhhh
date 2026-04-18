@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub 语言构成面板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/common.css" />
+    <link rel="stylesheet" href="/styles/dashboard.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div id="settingsBackdrop" class="settings-backdrop" aria-hidden="true"></div>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">DASHHHH / GITHUB LANGUAGE BREAKDOWN</p>
+          <h1 id="dashboardTitle">代码语言构成看板</h1>
+        </div>
+        <div class="meta">
+          <a class="btn btn-secondary" href="/">返回首页</a>
+          <button id="openSettingsBtn" class="btn btn-secondary">配置</button>
+          <span id="lastUpdated">最后更新时间: --</span>
+          <button id="refreshBtn" class="btn btn-secondary">立即刷新</button>
+        </div>
+      </header>
+
+      <section class="summary card">
+        <div id="activeConfigSummary" class="summary-text">当前配置：--</div>
+      </section>
+
+      <section id="settingsPanel" class="settings-panel card" aria-label="配置面板">
+        <div class="settings-head">
+          <h2>配置面板</h2>
+          <button id="closeSettingsBtn" class="btn btn-ghost">收起</button>
+        </div>
+
+        <section class="controls">
+          <div class="field field-wide">
+            <label for="reposInput">仓库列表（逗号分隔，示例: owner/repo,owner/repo2）</label>
+            <input id="reposInput" type="text" value="" placeholder="可留空" />
+          </div>
+
+          <div class="field field-wide">
+            <label for="usernameInput">用户名聚合（输入 GitHub 用户名后可遍历全部公开仓库）</label>
+            <input id="usernameInput" type="text" placeholder="例如: torvalds" />
+          </div>
+
+          <div class="field">
+            <label>数据来源</label>
+            <div class="switch-group">
+              <button class="btn source-btn active" data-source="repos">仓库列表</button>
+              <button class="btn source-btn" data-source="username">用户名聚合</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>模式切换</label>
+            <div class="switch-group">
+              <button class="btn mode-btn active" data-mode="aggregate">多仓库聚合</button>
+              <button class="btn mode-btn" data-mode="single">单仓库</button>
+            </div>
+          </div>
+
+          <div class="field field-wide">
+            <label>显示开关（保存到后台配置）</label>
+            <div class="switch-group">
+              <label class="inline-controls"><input id="showDonutToggle" type="checkbox" checked /><span>环形图</span></label>
+              <label class="inline-controls"><input id="showBarToggle" type="checkbox" checked /><span>横向条形图</span></label>
+              <label class="inline-controls"><input id="showDetailToggle" type="checkbox" checked /><span>明细</span></label>
+              <label class="inline-controls"><input id="showRepoBreakdownToggle" type="checkbox" checked /><span>仓库语言构成图</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="otherToggle">Other 聚合</label>
+            <div class="inline-controls">
+              <input id="otherToggle" type="checkbox" checked />
+              <span>启用</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="otherThreshold">Other 阈值（%）</label>
+            <input id="otherThreshold" type="number" min="0" max="20" step="0.5" value="1" />
+          </div>
+
+          <div class="field field-wide">
+            <label for="configJsonInput">JSON 配置（可粘贴覆盖）</label>
+            <textarea id="configJsonInput" rows="9" class="json-input" spellcheck="false"></textarea>
+            <div class="switch-group">
+              <button id="applyJsonBtn" class="btn btn-ghost" type="button">应用 JSON</button>
+              <button id="saveConfigBtn" class="btn source-btn" type="button">保存配置</button>
+              <button id="resetDefaultBtn" class="btn btn-ghost" type="button">恢复默认配置</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="status" class="status"></section>
+
+      <section class="layout">
+        <article class="card chart-card" id="donutContainer">
+          <h2>环形图</h2>
+          <canvas id="donutChart" height="220"></canvas>
+        </article>
+
+        <article class="card chart-card" id="barContainer">
+          <h2>横向条形图</h2>
+          <canvas id="barChart" height="220"></canvas>
+        </article>
+
+        <article class="card detail-card" id="detailContainer">
+          <h2>明细</h2>
+          <div id="detailList"></div>
+        </article>
+
+        <article class="card chart-card repo-breakdown-card" id="repoBreakdownContainer">
+          <h2>每仓库语言构成（堆叠占比，可点击仓库名跳转）</h2>
+          <div class="repo-breakdown-scroll">
+            <canvas id="repoBreakdownChart" height="220"></canvas>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

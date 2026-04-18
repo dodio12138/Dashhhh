@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DASHHHH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/common.css" />
+    <link rel="stylesheet" href="/styles/homepage.css" />
+    <script type="module" src="/js/homepage/index.js"></script>
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <main class="page home-shell">
+      <header class="home-nav">
+        <div class="brand-lockup">
+          <div class="brand-mark"><span class="brand-dot"></span>DASHHHH</div>
+          <p class="eyebrow">HOME OS / MODULE HUB / SELF-HOSTED SURFACES</p>
+        </div>
+        <nav class="home-links">
+          <a class="home-link" href="/">Home</a>
+          <a class="home-link" href="/modules/github-language">GitHub Language</a>
+          <a class="home-link" href="/api/health">Health</a>
+        </nav>
+      </header>
+
+      <section class="home-hero">
+        <article class="card hero-panel">
+          <p class="eyebrow">HOME CONTROL</p>
+          <h1 class="hero-title">Dashhhh&nbsp;首页控制台</h1>
+          <div class="hero-actions">
+            <button id="scrollModulesBtn" class="btn cta-secondary" type="button">查看 Docker 服务</button>
+          </div>
+        </article>
+
+        <aside class="card hero-side">
+          <div>
+            <div id="homeStatusPill" class="status-pill">Loading...</div>
+          </div>
+          <div>
+            <p class="eyebrow">LIVE CLOCK</p>
+            <div id="homeClock" class="clock">--</div>
+          </div>
+          <div>
+            <p class="eyebrow">ACTIVE MODULES</p>
+            <div id="homeModuleCount" class="clock">--</div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="moduleSection" class="home-runtime-grid">
+        <article class="card info-panel runtime-panel">
+          <h2>系统状态</h2>
+          <div id="systemStatusList" class="system-status-list">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </article>
+
+        <article class="card info-panel runtime-panel">
+          <h2>快捷入口</h2>
+          <div id="quickLinksList" class="quick-links-list">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </article>
+
+        <article class="card info-panel runtime-panel">
+          <h2>模块状态</h2>
+          <div id="moduleStatusList" class="module-status-list">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </article>
+
+        <article class="card info-panel runtime-panel docker-panel">
+          <div class="panel-head">
+            <h2>Docker 服务</h2>
+            <span id="dockerDiscoveryMeta" class="panel-meta">检测中...</span>
+          </div>
+          <div id="dockerServicesGrid" class="docker-services-grid">
+            <div class="docker-service-card skeleton-card"></div>
+            <div class="docker-service-card skeleton-card"></div>
+            <div class="docker-service-card skeleton-card"></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

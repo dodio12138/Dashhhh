@@ -1,0 +1,34 @@
+x-dashboard-env: &dashboard-env
+  PORT: 3000
+  CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-300}
+  GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+  DOCKER_DISCOVERY_ENABLED: ${DOCKER_DISCOVERY_ENABLED:-true}
+  DOCKER_SOCKET_PATH: ${DOCKER_SOCKET_PATH:-/var/run/docker.sock}
+  DOCKER_DISCOVERY_TIMEOUT_MS: ${DOCKER_DISCOVERY_TIMEOUT_MS:-2000}
+  APP_CONTAINER_NAME: ${APP_CONTAINER_NAME:-github-language-dashboard}
+
+services:
+  github-language-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: github-language-dashboard
+    user: ${APP_RUNTIME_USER:-0:0}
+    init: true
+    stop_grace_period: 20s
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment: *dashboard-env
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
